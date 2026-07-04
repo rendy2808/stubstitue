@@ -19,6 +19,13 @@ A self-hosted mock API service built with Nuxt 4 and MongoDB. Create projects, d
   - Real-time terminal showing AI reasoning and k6 progress
   - Automatic result parsing and AI-generated analysis
   - Save and reuse test configurations
+- **Manual Test** — AI-assisted manual testing for branch changes
+  - Select any git repository and branch to test
+  - AI analyzes code diff and generates comprehensive test plans
+  - Covers functional testing, regression, security, API testing, and data seeding
+  - Executes tests via opencode CLI with real-time terminal output
+  - Generates markdown test reports with curl commands and seed data
+  - Maintains test history for tracking progress
 
 ---
 
@@ -191,6 +198,69 @@ Save test configs to reuse later. Each config stores:
 
 ---
 
+## Manual Test (AI-Assisted)
+
+Access via the **Manual Test** page in the navigation. This feature helps ensure branch changes are thoroughly tested, addressing the problem of false positives from mocked unit tests.
+
+### How It Works
+
+1. **Select Repository**
+   - Enter the absolute path to a git repository, or use the Browse button to navigate
+   - The system validates it's a git repo and fetches available branches
+
+2. **Choose Branches**
+   - Select the target branch to test (your feature branch)
+   - Select the base branch to compare against (typically `main` or `develop`)
+   - View uncommitted changes (staged/unstaged files)
+
+3. **Configure AI Model**
+   - Select an AI model from the dropdown (requires opencode CLI)
+   - The AI will analyze the diff and generate test plans
+
+4. **Run Manual Test**
+   - Click "Run Manual Test" to start
+   - Watch the terminal as AI:
+     - Analyzes repository changes
+     - Generates comprehensive test plan
+     - Executes test cases (API calls, data seeding, code analysis)
+     - Performs security and query analysis
+
+5. **Review Results**
+   - **Test Plan**: View all generated test cases with categories and priorities
+   - **Results**: See pass/fail metrics, security findings, query analysis
+   - **Report**: Download markdown report with:
+     - Step-by-step test instructions
+     - Curl commands for API testing
+     - SQL/NoSQL seed data for database setup
+     - Security recommendations
+
+### Test Coverage
+
+The AI generates test cases covering:
+
+- **Functional Testing**: New/modified functionality
+- **Regression Testing**: Existing features affected by changes
+- **API Testing**: Curl commands for endpoint validation
+- **Data Requirements**: Seed data for local database testing
+- **Security Analysis**: Authentication, input validation, vulnerabilities
+- **Query Analysis**: Database query efficiency and optimization
+
+### Test History
+
+All completed tests are saved and can be:
+- Reviewed later with full results
+- Compared across different branches
+- Deleted when no longer needed
+
+### Requirements
+
+- Git repository with commits
+- OpenCode CLI installed and configured
+- AI model access (via opencode providers)
+- MongoDB connection (for saving test history)
+
+---
+
 ## Project Structure
 
 ```
@@ -201,7 +271,8 @@ Save test configs to reuse later. Each config stores:
 │   │   ├── project/[id]/
 │   │   │   ├── index.vue    # Route list + editor
 │   │   │   └── settings.vue
-│   │   └── loadtest.vue     # Load Test Runner
+│   │   ├── loadtest.vue     # Load Test Runner
+│   │   └── manualtest.vue   # Manual Test (AI-assisted)
 │   ├── components/
 │   │   └── RouteEditor.vue  # 5-tab route editor
 │   ├── stores/
@@ -214,21 +285,33 @@ Save test configs to reuse later. Each config stores:
 │   │   ├── routes/          # CRUD endpoints
 │   │   ├── mock/            # Mock dispatcher
 │   │   │   └── [projectSlug]/[...path].ts
-│   │   └── loadtest/        # Load Test Runner endpoints
-│   │       ├── index.get.ts # List saved configs
-│   │       ├── index.post.ts # Save config
-│   │       ├── execute.post.ts # Run k6 test
-│   │       ├── ai.post.ts   # AI-assisted test (SSE)
-│   │       ├── models.get.ts # List AI models
-│   │       ├── kill.post.ts # Stop AI process
-│   │       ── [id].*.ts    # Config CRUD
+│   │   ├── loadtest/        # Load Test Runner endpoints
+│   │   │   ├── index.get.ts # List saved configs
+│   │   │   ├── index.post.ts # Save config
+│   │   │   ├── execute.post.ts # Run k6 test
+│   │   │   ├── ai.post.ts   # AI-assisted test (SSE)
+│   │   │   ├── models.get.ts # List AI models
+│   │   │   ├── kill.post.ts # Stop AI process
+│   │   │   └── [id].*.ts    # Config CRUD
+│   │   └── manualtest/      # Manual Test endpoints
+│   │       ├── index.get.ts # List test history
+│   │       ├── index.post.ts # Create test record
+│   │       ├── ai.post.ts   # AI test execution (SSE)
+│   │       ├── branches.get.ts # Fetch git branches
+│   │       ├── changes.get.ts  # Fetch git changes
+│   │       ├── browse.get.ts   # Folder browser
+│   │       ├── models.get.ts   # List AI models
+│   │       ├── kill.post.ts    # Stop AI process
+│   │       └── [id].*.ts       # Test CRUD
 │   ├── models/
 │   │   ├── Project.ts
 │   │   ├── Route.ts
-│   │   └── LoadTestConfig.ts
+│   │   ├── LoadTestConfig.ts
+│   │   └── ManualTest.ts
 │   └── utils/
 │       ├── mongodb.ts       # Mongoose singleton connection
-│       └── loadtest.ts      # k6 script generation & execution
+│       ├── loadtest.ts      # k6 script generation & execution
+│       └── manualtest.ts    # Git operations & AI prompts
 └── scripts/
     └── seed.ts              # Sample data seeder
 ```

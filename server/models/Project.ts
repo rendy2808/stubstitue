@@ -9,9 +9,8 @@ const ProjectSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 })
 
-ProjectSchema.pre('save' as any, function (this: any, next: () => void) {
+ProjectSchema.pre('save', function (this: any) {
   this.updatedAt = new Date()
-  next()
 })
 
 export const Project = mongoose.models.Project || mongoose.model('Project', ProjectSchema)

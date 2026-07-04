@@ -9,7 +9,10 @@ export async function connectDB() {
   const uri = config.mongodbUri
 
   try {
-    await mongoose.connect(uri)
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 5000,
+    })
     isConnected = true
     console.log('[stubstitute] MongoDB connected')
   } catch (err) {

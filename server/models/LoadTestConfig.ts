@@ -19,9 +19,8 @@ const LoadTestConfigSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 })
 
-LoadTestConfigSchema.pre('save' as any, function (this: any, next: () => void) {
+LoadTestConfigSchema.pre('save', function (this: any) {
   this.updatedAt = new Date()
-  next()
 })
 
 export const LoadTestConfig = mongoose.models.LoadTestConfig || mongoose.model('LoadTestConfig', LoadTestConfigSchema)
