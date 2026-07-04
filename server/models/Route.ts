@@ -53,7 +53,7 @@ const RouteSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 })
 
-RouteSchema.pre('save', function (next) {
+RouteSchema.pre('save' as any, function (this: any, next: () => void) {
   this.updatedAt = new Date()
   next()
 })

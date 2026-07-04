@@ -6,8 +6,8 @@ export default defineEventHandler(async (event) => {
   await connectDB()
   const id = getRouterParam(event, 'id')
 
-  await Route.deleteMany({ projectId: id })
-  await Project.findByIdAndDelete(id)
+  await (Route as any).deleteMany({ projectId: id })
+  await (Project as any).findByIdAndDelete(id)
 
   return { success: true }
 })

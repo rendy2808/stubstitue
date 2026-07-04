@@ -128,7 +128,7 @@
               <input v-model="param.value" class="input kv-input mono" placeholder="1" />
               <input v-model="param.description" class="input kv-input" placeholder="Page number" />
               <input type="checkbox" v-model="param.required" class="kv-enable" />
-              <button class="kv-delete" @click="removeParam(i)">
+              <button class="kv-delete" @click="removeParam(Number(i))">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -160,7 +160,7 @@
               <input type="checkbox" v-model="header.enabled" class="kv-enable" />
               <input v-model="header.key" class="input kv-input mono" placeholder="Authorization" />
               <input v-model="header.value" class="input kv-input mono" placeholder="Bearer token" />
-              <button class="kv-delete" @click="removeHeader(i)">
+              <button class="kv-delete" @click="removeHeader(Number(i))">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -179,13 +179,13 @@
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
             </div>
-            <div v-for="(resp, i) in localRoute.responses" :key="i" class="rs-item" :class="{ active: selectedResponse === i }" @click="selectedResponse = i">
+            <div v-for="(resp, i) in localRoute.responses" :key="i" class="rs-item" :class="{ active: selectedResponse === Number(i) }" @click="selectedResponse = Number(i)">
               <div class="rs-item-top">
                 <span :class="statusClass(resp.statusCode)" class="rs-status mono">{{ resp.statusCode }}</span>
                 <span v-if="isActiveResponse(resp)" class="rs-active-dot" title="Currently serving this response" />
               </div>
-              <div class="rs-label">{{ resp.label || 'Response ' + (i+1) }}</div>
-              <button v-if="localRoute.responses.length > 1" class="rs-delete" @click.stop="removeResponse(i)">
+              <div class="rs-label">{{ resp.label || 'Response ' + (Number(i)+1) }}</div>
+              <button v-if="localRoute.responses.length > 1" class="rs-delete" @click.stop="removeResponse(Number(i))">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>

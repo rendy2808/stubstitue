@@ -13,13 +13,13 @@ export default defineEventHandler(async (event) => {
   const reqPath = '/' + pathParts
   const method = event.method.toUpperCase()
 
-  const project = await Project.findOne({ slug: projectSlug }).lean() as any
+  const project = await (Project as any).findOne({ slug: projectSlug }).lean() as any
   if (!project) {
     setResponseStatus(event, 404)
     return { error: 'Project not found', slug: projectSlug }
   }
 
-  const allRoutes = await Route.find({ projectId: project._id, isActive: true }).lean() as any[]
+  const allRoutes = await (Route as any).find({ projectId: project._id, isActive: true }).lean() as any[]
 
   const matchedRoute = allRoutes.find((r: any) => {
     if (r.method !== method) return false
@@ -51,7 +51,7 @@ export default defineEventHandler(async (event) => {
         entry.count++
         if (entry.count > lt.rateLimitCount) {
           setResponseStatus(event, 429)
-          setResponseHeader(event, 'Retry-After', String(lt.rateLimitWindow))
+          setResponseHeader(event, 'Retry-After', Number(lt.rateLimitWindow))
           return { error: 'Too Many Requests', retryAfter: lt.rateLimitWindow }
         }
       }
@@ -98,7 +98,7 @@ export default defineEventHandler(async (event) => {
 
   setResponseStatus(event, response.statusCode || 200)
 
-  Route.findByIdAndUpdate(matchedRoute._id, { $inc: { hitCount: 1 } }).exec()
+  ;(Route as any).findByIdAndUpdate(matchedRoute._id, { $inc: { hitCount: 1 } }).exec()
 
   const body = response.body || ''
   if ((response.contentType || '').includes('application/json')) {

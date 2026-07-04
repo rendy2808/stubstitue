@@ -27,6 +27,7 @@
     "vue-router": "^5.0.7"
   },
   "devDependencies": {
+    "@types/node": "^26.1.0",
     "dotenv": "^17.4.2",
     "tsx": "^4.22.3"
   }

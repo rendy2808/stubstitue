@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id')
   const body = await readBody(event)
 
-  const route = await Route.findByIdAndUpdate(
+  const route = await (Route as any).findByIdAndUpdate(
     id,
     { ...body, updatedAt: new Date() },
     { new: true }
